@@ -1,0 +1,10 @@
+# K2 konfigūracija: TLS atvirkštinis tarpinis serveris prieš programos serverį.
+# tls internal – sertifikatą išduoda „Caddy“ vidinė CA (testinė aplinka).
+{
+	local_certs
+	skip_install_trust
+}
+
+hungrybear-conf-caddy {
+	reverse_proxy hungrybear-conf-server:4000
+}

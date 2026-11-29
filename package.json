@@ -21,8 +21,11 @@
     "test:server": "node -e \"require('fs').mkdirSync('coverage/server',{recursive:true})\" && node --test --test-force-exit --experimental-test-coverage --test-coverage-include=server/index.js --test-reporter=spec --test-reporter-destination=stdout --test-reporter=lcov --test-reporter-destination=coverage/server/lcov.info server/test/*.test.js",
     "test:app": "jest --coverage",
     "coverage": "node metrics/function-coverage.cjs",
+    "confidentiality": "node metrics/confidentiality/run.cjs",
+    "scalability": "node metrics/scalability/run.cjs",
+    "scalability:report": "node metrics/scalability/run.cjs report",
     "sonar:start": "docker start sonarqube || docker run -d --name sonarqube -p 9000:9000 -e SONAR_ES_BOOTSTRAP_CHECKS_DISABLE=true sonarqube:community",
-    "sonar": "docker run --rm -e SONAR_HOST_URL=http://host.docker.internal:9000 -e SONAR_TOKEN -v \"$PWD:/usr/src\" sonarsource/sonar-scanner-cli"
+    "sonar": "node metrics/sonar-scan.cjs"
   },
   "engines": {
     "node": ">=22.13"

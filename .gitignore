@@ -45,6 +45,11 @@ yarn-error.*
 server/data/
 server/node_modules/
 
+# measurement test data, packet captures and temporary files
+metrics/scalability/data/
+metrics/scalability/results/*
+metrics/confidentiality/results/
+
 # logs
 *.log
 logs/
