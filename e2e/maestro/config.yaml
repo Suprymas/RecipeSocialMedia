@@ -1,0 +1,3 @@
+# Maestro workspace config: run only the scenario flows, not the subflows in common/
+flows:
+  - "s*.yaml"

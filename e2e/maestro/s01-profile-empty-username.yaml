@@ -1,0 +1,26 @@
+# S1: empty username. The sign-up form has no name field, so the name is
+# tested where the app asks for it: Profile -> menu -> Profile Settings.
+appId: host.exp.exponent
+tags: [user-error-protection]
+---
+- runFlow: common/login.yaml
+- runScript:
+    file: scripts/get-username.js
+- evalScript: ${output.before = output.username}
+- tapOn: "Profile"
+- tapOn:
+    id: "profile-menu"
+- tapOn: "Profile Settings"
+- tapOn: "Enter username"
+- eraseText: 50
+- hideKeyboard
+- tapOn: "Save Changes"
+# 3. message names the field
+- assertVisible: "Username is required"
+- tapOn: "OK"
+# 2. user stays on the form
+- assertVisible: "Save Changes"
+# 1. API: the stored username did not change
+- runScript:
+    file: scripts/get-username.js
+- assertTrue: ${output.username == output.before}

@@ -1,0 +1,9 @@
+# Starts the app logged out (clearState wipes the saved session) in Expo Go.
+appId: host.exp.exponent
+---
+- launchApp:
+    clearState: true
+- openLink: exp://127.0.0.1:8081
+- extendedWaitUntil:
+    visible: "Welcome Back"
+    timeout: 90000

@@ -1,0 +1,15 @@
+# S5: login, empty email
+appId: host.exp.exponent
+tags: [user-error-protection]
+---
+- runFlow: common/open-app.yaml
+- tapOn: "••••••••"
+- inputText: ${USER_PASSWORD}
+- hideKeyboard
+- tapOn: "Log In"
+# 3. message names the reason
+- assertVisible: "Please fill in all fields"
+- tapOn: "OK"
+# 1-2. not signed in: still on the login form, no tab bar
+- assertVisible: "Welcome Back"
+- assertNotVisible: "Recipes"

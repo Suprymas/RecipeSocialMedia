@@ -1,0 +1,5 @@
+appId: host.exp.exponent
+---
+- runFlow: open-app.yaml
+- tapOn: "Sign Up"
+- assertVisible: "Create Account"

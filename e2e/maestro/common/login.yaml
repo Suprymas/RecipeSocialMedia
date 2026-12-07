@@ -1,0 +1,14 @@
+appId: host.exp.exponent
+---
+- runScript: ../scripts/setup-user.js   # creates the test account once
+- runFlow: open-app.yaml
+- tapOn: "you@example.com"
+- inputText: ${USER_EMAIL}
+- tapOn: "••••••••"
+- inputText: ${USER_PASSWORD}
+- hideKeyboard
+- tapOn: "Log In"
+- tapOn: "OK"            # "Logged in successfully!"
+- extendedWaitUntil:
+    visible: "Recipes"
+    timeout: 20000

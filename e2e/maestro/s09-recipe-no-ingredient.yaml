@@ -1,0 +1,22 @@
+# S9: recipe, missing ingredient
+appId: host.exp.exponent
+tags: [user-error-protection]
+---
+- runFlow: common/open-publish.yaml
+- tapOn: "Name of recipe"
+- inputText: "Blynai"
+- tapOn: "description"
+- inputText: "Sumaišyti"
+- hideKeyboard
+- scrollUntilVisible:
+    element: "Post"
+- tapOn: "Post"
+# 3. message names the reason
+- assertVisible: "Please fill in all required fields"
+- tapOn: "OK"
+# 2. user stays on the recipe form
+- assertVisible: "Name of recipe"
+# 1. API: the number of recipes did not change
+- runScript:
+    file: scripts/count-recipes.js
+- assertTrue: ${output.recipes == output.before}

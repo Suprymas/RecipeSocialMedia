@@ -1,3 +1,4 @@
+import './e2e/webAlertShim';
 import { registerRootComponent } from 'expo';
 
 import App from './App';

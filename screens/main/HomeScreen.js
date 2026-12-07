@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { StyleSheet, ScrollView, TouchableOpacity, View, Image, Dimensions } from 'react-native';
 import { ThemedText } from '../../components/ThemedText';
 import { useNavigation } from '@react-navigation/native';
+import { perfStart, perfEnd } from '../../services/perf';
 import { backend } from '../../services/Backend';
 import { useFocusEffect } from '@react-navigation/native';
 
@@ -123,6 +124,7 @@ export default function FeedScreen({ navigation }) {
         return;
       }
 
+      perfStart('recipes');
       const { data: recipesData, error: recipesError } = await backend
         .from('recipes')
         .select('*')
@@ -265,7 +267,7 @@ export default function FeedScreen({ navigation }) {
           ) : recipes.length === 0 ? (
             <ThemedText style={styles.emptyText}>No recipes yet. Create your first recipe!</ThemedText>
           ) : (
-            <View style={styles.recipesGrid}>
+            <View style={styles.recipesGrid} onLayout={() => perfEnd('recipes', recipes.length)}>
               {recipes.map((recipe) => (
                 <TouchableOpacity
                   key={recipe.id}

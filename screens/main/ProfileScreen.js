@@ -59,7 +59,7 @@ export default function ProfileScreen() {
           <ThemedText style={styles.headerTitle} lightColor="#fff" darkColor="#fff">
             Your profile
           </ThemedText>
-          <TouchableOpacity style={styles.menuButton} onPress={() => navigation.navigate('Settings')}>
+          <TouchableOpacity testID="profile-menu" accessibilityLabel="Open settings" style={styles.menuButton} onPress={() => navigation.navigate('Settings')}>
             <Ionicons name="menu-outline" size={24} color="#fff" />
           </TouchableOpacity>
         </View>

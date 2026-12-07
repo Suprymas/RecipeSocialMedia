@@ -1,0 +1,125 @@
+{
+ "user": "e2e_652882@test.app",
+ "results": [
+  {
+   "id": "S1",
+   "scenario": "Tuščias naudotojo vardas (profilio forma)",
+   "record_not_created": true,
+   "stayed_on_form": true,
+   "message": "Error | Username is required",
+   "message_ok": true,
+   "api": "username via /query: \"e2e_user_652882\" -> \"e2e_user_652882\"",
+   "passed": true
+  },
+  {
+   "id": "S2",
+   "scenario": "Registracija: tuščias el. paštas",
+   "record_not_created": true,
+   "stayed_on_form": true,
+   "message": "Error | Please fill in all fields",
+   "message_ok": true,
+   "api": "POST /auth/signup -> 400 „Email and password are required“",
+   "passed": true
+  },
+  {
+   "id": "S3",
+   "scenario": "Registracija: netinkamas el. pašto formatas",
+   "record_not_created": false,
+   "stayed_on_form": false,
+   "message": "Success | Account created!",
+   "message_ok": false,
+   "api": "POST /auth/signup -> 400 „User already registered“",
+   "passed": false
+  },
+  {
+   "id": "S4",
+   "scenario": "Registracija: tuščias slaptažodis",
+   "record_not_created": true,
+   "stayed_on_form": true,
+   "message": "Error | Please fill in all fields",
+   "message_ok": true,
+   "api": "POST /auth/signup -> 200",
+   "passed": true
+  },
+  {
+   "id": "S5",
+   "scenario": "Prisijungimas: tuščias el. paštas",
+   "record_not_created": true,
+   "stayed_on_form": true,
+   "message": "Error | Please fill in all fields",
+   "message_ok": true,
+   "api": "session in storage: False",
+   "passed": true
+  },
+  {
+   "id": "S6",
+   "scenario": "Prisijungimas: tuščias slaptažodis",
+   "record_not_created": true,
+   "stayed_on_form": true,
+   "message": "Error | Please fill in all fields",
+   "message_ok": true,
+   "api": "session in storage: False",
+   "passed": true
+  },
+  {
+   "id": "S7",
+   "scenario": "Prisijungimas: neteisingi duomenys",
+   "record_not_created": true,
+   "stayed_on_form": true,
+   "message": "Error | Invalid login credentials",
+   "message_ok": true,
+   "api": "session in storage: False",
+   "passed": true
+  },
+  {
+   "id": "S8",
+   "scenario": "Receptas: tuščias pavadinimas",
+   "record_not_created": true,
+   "stayed_on_form": true,
+   "message": "Error | Please fill in all required fields",
+   "message_ok": true,
+   "api": "recipes via /query: 0 -> 0",
+   "passed": true
+  },
+  {
+   "id": "S9",
+   "scenario": "Receptas: trūksta ingrediento",
+   "record_not_created": true,
+   "stayed_on_form": true,
+   "message": "Error | Please fill in all required fields",
+   "message_ok": true,
+   "api": "recipes via /query: 0 -> 0",
+   "passed": true
+  },
+  {
+   "id": "S10",
+   "scenario": "Receptas: tuščias gaminimo aprašymas",
+   "record_not_created": true,
+   "stayed_on_form": true,
+   "message": "Error | Please fill in all required fields",
+   "message_ok": true,
+   "api": "recipes via /query: 0 -> 0",
+   "passed": true
+  },
+  {
+   "id": "P1",
+   "scenario": "Papildomas: pavadinimas tik iš tarpų",
+   "record_not_created": false,
+   "stayed_on_form": false,
+   "message": "Success | Recipe created successfully!",
+   "message_ok": false,
+   "api": "recipes via /query: 0 -> 1",
+   "passed": false
+  },
+  {
+   "id": "P2",
+   "scenario": "Papildomas: jau registruotas el. paštas",
+   "record_not_created": true,
+   "stayed_on_form": false,
+   "message": "Success | Account created!",
+   "message_ok": false,
+   "api": "login senu slaptažodžiu -> 200, nauju -> 400",
+   "passed": false
+  }
+ ]
+}

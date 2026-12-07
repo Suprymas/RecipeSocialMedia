@@ -1,0 +1,23 @@
+# S3: registration, invalid email format
+appId: host.exp.exponent
+tags: [user-error-protection]
+---
+- runFlow: common/open-signup.yaml
+- tapOn: "you@example.com"
+- inputText: "neteisingas-pastas"
+- tapOn: "••••••••"
+- inputText: "password123"
+- hideKeyboard
+- tapOn: "Sign Up"
+# 3. message names the reason
+- assertVisible: ".*valid email.*"   # e.g. "Please enter a valid email"
+- tapOn: "OK"
+# 2. user stays on the registration form
+- assertVisible: "Create Account"
+# 1. API: no account was created with these credentials
+- runScript:
+    file: scripts/login-status.js
+    env:
+      CHECK_EMAIL: "neteisingas-pastas"
+      CHECK_PASSWORD: "password123"
+- assertTrue: ${output.loginStatus == 400}

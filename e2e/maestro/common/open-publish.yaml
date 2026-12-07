@@ -1,0 +1,8 @@
+appId: host.exp.exponent
+---
+- runFlow: login.yaml
+- tapOn: "Publish Recipe"
+- assertVisible: "Name of recipe"
+- runScript:
+    file: ../scripts/count-recipes.js   # output.recipes = count before the attempt
+- evalScript: ${output.before = output.recipes}

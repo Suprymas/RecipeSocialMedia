@@ -4,6 +4,7 @@ import { ThemedText } from '../../components/ThemedText';
 import { Ionicons } from '@expo/vector-icons';
 import { useNavigation } from '@react-navigation/native';
 import { backend } from '../../services/Backend';
+import { perfStart, perfEnd } from '../../services/perf';
 import { useFocusEffect } from '@react-navigation/native';
 
 export default function FriendsScreen() {
@@ -55,6 +56,7 @@ export default function FriendsScreen() {
     setGroups(groupData);
 
     // set friends
+    perfStart('friends');
     const { data: friends, error1 } = await backend
       .from('friendships')
       .select('addressee_id,requester_id')
@@ -134,7 +136,7 @@ export default function FriendsScreen() {
     console.log(friends)
 
     return (
-      <ScrollView style={styles.contentScroll}>
+      <ScrollView style={styles.contentScroll} onLayout={() => perfEnd('friends', friends.length)}>
         {friends.map((friend) => (
           <TouchableOpacity
             key={friend.id}
