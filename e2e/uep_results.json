@@ -1,5 +1,5 @@
 {
- "user": "e2e_652882@test.app",
+ "user": "e2e_654071@test.app",
  "results": [
   {
    "id": "S1",
@@ -8,7 +8,7 @@
    "stayed_on_form": true,
    "message": "Error | Username is required",
    "message_ok": true,
-   "api": "username via /query: \"e2e_user_652882\" -> \"e2e_user_652882\"",
+   "api": "username via /query: \"e2e_user_654071\" -> \"e2e_user_654071\"",
    "passed": true
   },
   {
